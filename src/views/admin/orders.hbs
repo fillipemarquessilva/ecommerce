@@ -1,0 +1,36 @@
+<div class="flex items-center justify-between mb-4">
+  <h1 class="text-2xl font-bold">Pedidos</h1>
+  <a href="/admin" class="px-3 py-2 rounded-xl border bg-white">Voltar</a>
+</div>
+
+<div class="overflow-x-auto bg-white border rounded-2xl">
+  <table class="min-w-full text-sm">
+    <thead class="bg-gray-50 border-b">
+      <tr>
+        <th class="text-left p-3">Data</th>
+        <th class="text-left p-3">Cliente</th>
+        <th class="text-left p-3">Total</th>
+        <th class="text-left p-3">Status</th>
+        <th class="text-left p-3">Stripe Session</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{#each orders}}
+        <tr class="border-b align-top">
+          <td class="p-3">{{date this.createdAt}}</td>
+          <td class="p-3">
+            <div class="font-medium">{{this.userId.name}}</div>
+            <div class="text-gray-600">{{this.userId.email}}</div>
+          </td>
+          <td class="p-3">R$ {{this.totalBRL}}</td>
+          <td class="p-3">
+            <span class="px-2 py-1 rounded-lg border {{#if (eq this.status "PAID")}}bg-green-50{{else}}{{#if (eq this.status "CANCELED")}}bg-red-50{{else}}bg-yellow-50{{/if}}{{/if}}">
+              {{this.status}}
+            </span>
+          </td>
+          <td class="p-3 text-gray-600">{{this.stripeSessionId}}</td>
+        </tr>
+      {{/each}}
+    </tbody>
+  </table>
+</div>

@@ -1,0 +1,27 @@
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+  <div class="bg-white border rounded-2xl overflow-hidden">
+    {{#if product.images.[0]}}
+      <img src="{{product.images.[0]}}" class="w-full h-96 object-cover" alt="{{product.title}}" />
+    {{else}}
+      <div class="w-full h-96 bg-gray-100 flex items-center justify-center text-gray-500">Sem imagem</div>
+    {{/if}}
+
+    {{#if product.images.length}}
+      <div class="p-3 border-t flex gap-2 overflow-x-auto">
+        {{#each product.images}}
+          <img src="{{this}}" class="h-16 w-16 object-cover rounded-lg border" alt="foto" />
+        {{/each}}
+      </div>
+    {{/if}}
+  </div>
+
+  <div class="bg-white border rounded-2xl p-6 space-y-3">
+    <h1 class="text-3xl font-bold">{{product.title}}</h1>
+    <div class="text-gray-700 whitespace-pre-line">{{product.description}}</div>
+    <div class="text-2xl font-bold">R$ {{money product.priceCents}}</div>
+
+    <form method="POST" action="/cart/add/{{product._id}}">
+      <button class="px-4 py-3 rounded-xl bg-gray-900 text-white font-semibold">Adicionar ao carrinho</button>
+    </form>
+  </div>
+</div>

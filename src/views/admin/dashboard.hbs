@@ -1,0 +1,22 @@
+<h1 class="text-2xl font-bold mb-4">Painel Admin</h1>
+
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+  <div class="bg-white border rounded-2xl p-4">
+    <div class="text-sm text-gray-600">Usuários</div>
+    <div class="text-3xl font-bold">{{stats.users}}</div>
+  </div>
+  <div class="bg-white border rounded-2xl p-4">
+    <div class="text-sm text-gray-600">Produtos</div>
+    <div class="text-3xl font-bold">{{stats.products}}</div>
+  </div>
+  <div class="bg-white border rounded-2xl p-4">
+    <div class="text-sm text-gray-600">Pedidos</div>
+    <div class="text-3xl font-bold">{{stats.orders}}</div>
+  </div>
+</div>
+
+<div class="flex flex-wrap gap-2">
+  <a href="/admin/users" class="px-4 py-2 rounded-xl bg-gray-900 text-white">Usuários</a>
+  <a href="/admin/products" class="px-4 py-2 rounded-xl border bg-white">Produtos</a>
+  <a href="/admin/orders" class="px-4 py-2 rounded-xl border bg-white">Pedidos</a>
+</div>

@@ -1,0 +1,20 @@
+<nav class="bg-white border-b">
+  <div class="max-w-6xl mx-auto p-4 flex items-center justify-between">
+    <a href="/" class="font-bold text-xl">Loja de Roupas</a>
+
+    <div class="flex items-center gap-3">
+      <a href="/cart" class="px-3 py-2 rounded-lg border bg-white">Carrinho</a>
+
+      {{#if user}}
+        {{#if (eq user.role "ADMIN")}}
+          <a href="/admin" class="px-3 py-2 rounded-lg bg-gray-900 text-white">Admin</a>
+        {{/if}}
+        <form method="POST" action="/logout">
+          <button class="px-3 py-2 rounded-lg bg-red-600 text-white">Sair</button>
+        </form>
+      {{else}}
+        <a href="/login" class="px-3 py-2 rounded-lg bg-gray-900 text-white">Entrar</a>
+      {{/if}}
+    </div>
+  </div>
+</nav>
